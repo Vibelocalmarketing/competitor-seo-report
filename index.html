@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Service SEO — Competitor Landscape Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e6e1d8;
+    --card: #ffffff;
+    --accent: #d94e1f;
+    --accent-soft: #fce8e0;
+    --good: #2d7a4f;
+    --good-soft: #e3f1e8;
+    --warn: #b8860b;
+    --warn-soft: #f7eed5;
+    --bad: #b32d2d;
+    --bad-soft: #fbe3e3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 40px 24px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 700px;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .meta-row strong { color: var(--ink); font-weight: 600; }
+
+  /* Sections */
+  section { margin-bottom: 56px; }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+    max-width: 720px;
+  }
+
+  /* Snapshot / Summary cards */
+  .snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Comparison table */
+  .table-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  th {
+    text-align: left;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr:hover {
+    background: #fbf8f2;
+  }
+
+  .site-name {
+    font-weight: 600;
+  }
+
+  .site-name small {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  /* Competitor cards */
+  .competitor-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .comp-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 700px) {
+    .comp-card { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  .comp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .comp-name {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-leader { background: var(--accent-soft); color: var(--accent); }
+  .badge-strong { background: var(--good-soft); color: var(--good); }
+  .badge-mid { background: var(--warn-soft); color: var(--warn); }
+
+  .comp-block h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .metric-list {
+    list-style: none;
+  }
+
+  .metric-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+
+  .metric-list li:last-child { border-bottom: none; }
+
+  .metric-list .label { color: var(--muted); }
+  .metric-list .value { font-weight: 600; }
+
+  .growth-up { color: var(--good); }
+  .growth-down { color: var(--bad); }
+
+  .insight {
+    grid-column: 1 / -1;
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #2a2a2a;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+
+  .insight strong { color: var(--accent); }
+
+  /* Bar chart */
+  .bar-chart {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 100px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .bar-row { grid-template-columns: 100px 1fr 80px; gap: 10px; }
+  }
+
+  .bar-label { font-size: 14px; font-weight: 500; }
+  .bar-value { font-size: 13px; font-weight: 600; text-align: right; }
+
+  .bar-track {
+    height: 24px;
+    background: #f0ebe0;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+
+  /* Takeaways */
+  .takeaways {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 16px;
+    padding: 40px;
+  }
+
+  .takeaways h2 { color: #fff; }
+  .takeaways .section-intro { color: #b8b8b8; }
+
+  .takeaway-list {
+    list-style: none;
+    margin-top: 24px;
+  }
+
+  .takeaway-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid #333;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .takeaway-list li:last-child { border-bottom: none; }
+
+  .takeaway-num {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .takeaway-text {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .takeaway-text strong { color: #fff; }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="eyebrow">SEO Competitor Report</div>
+    <h1>The auto service <span>SEO landscape</span> — four giants compared</h1>
+    <p class="subtitle">A simple, easy-to-read comparison of Firestone, Pep Boys, Mavis, and Midas — covering site authority, traffic, keywords, and what each is doing well (or badly) at the location-page level.</p>
+    <div class="meta-row">
+      <div><strong>Competitors analyzed:</strong> 4</div>
+      <div><strong>Focus:</strong> Authority · Traffic · Backlinks · Local SEO</div>
+    </div>
+  </header>
+
+  <!-- SNAPSHOT -->
+  <section>
+    <h2>The big picture</h2>
+    <p class="section-intro">The headline numbers across the four competitors. These tell you who's dominating the space and where the opportunities sit.</p>
+    <div class="snapshot-grid">
+      <div class="stat-card">
+        <div class="stat-label">Strongest site</div>
+        <div class="stat-value">Firestone</div>
+        <div class="stat-sub">2M monthly visitors · 2.2M backlinks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Highest traffic</div>
+        <div class="stat-value">2.0M</div>
+        <div class="stat-sub">Firestone Complete Auto Care</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Most keywords</div>
+        <div class="stat-value">688K</div>
+        <div class="stat-sub">Firestone ranks for the widest net</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Local SEO winner</div>
+        <div class="stat-value">Mavis</div>
+        <div class="stat-sub">Mechanicsburg page pulls 125K/mo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section>
+    <h2>Side-by-side comparison</h2>
+    <p class="section-intro">All four competitors in one table, sorted by monthly traffic.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Website</th>
+            <th>Monthly Traffic</th>
+            <th>Ranking Keywords</th>
+            <th>Backlinks</th>
+            <th>Referring Domains</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="site-name">firestonecompleteautocare.com <small>Industry leader</small></td>
+            <td>2,000,000</td>
+            <td>688,300</td>
+            <td>2,200,000</td>
+            <td>10,600</td>
+          </tr>
+          <tr>
+            <td class="site-name">pepboys.com <small>Large chain</small></td>
+            <td>1,300,000</td>
+            <td>511,500</td>
+            <td>203,300</td>
+            <td>9,700</td>
+          </tr>
+          <tr>
+            <td class="site-name">mavis.com <small>Fast-growing</small></td>
+            <td>1,200,000</td>
+            <td>434,900</td>
+            <td>265,400</td>
+            <td>5,300</td>
+          </tr>
+          <tr>
+            <td class="site-name">midas.com <small>Trusted brand</small></td>
+            <td>969,700</td>
+            <td>305,000</td>
+            <td>356,500</td>
+            <td>6,800</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TRAFFIC BAR CHART -->
+  <section>
+    <h2>Monthly traffic at a glance</h2>
+    <p class="section-intro">Visual comparison of monthly visitors. The bigger the bar, the more traffic.</p>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Firestone</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+        <div class="bar-value">2.0M</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Pep Boys</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
+        <div class="bar-value">1.3M</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Mavis</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 60%;"></div></div>
+        <div class="bar-value">1.2M</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Midas</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 48%;"></div></div>
+        <div class="bar-value">970K</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITOR CARDS -->
+  <section>
+    <h2>Competitor breakdown</h2>
+    <p class="section-intro">A closer look at each competitor — their main site strength plus how their individual store pages are performing.</p>
+
+    <div class="competitor-grid">
+
+      <!-- FIRESTONE -->
+      <article class="comp-card">
+        <div style="grid-column: 1 / -1;">
+          <div class="comp-header">
+            <div class="comp-name">Firestone Complete Auto Care</div>
+            <span class="badge badge-leader">Industry Leader</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h4>Main Site</h4>
+          <ul class="metric-list">
+            <li><span class="label">Monthly Traffic</span><span class="value">2,000,000</span></li>
+            <li><span class="label">Keywords</span><span class="value">688,300</span></li>
+            <li><span class="label">Backlinks</span><span class="value">2,200,000</span></li>
+            <li><span class="label">Referring Domains</span><span class="value">10,600</span></li>
+          </ul>
+        </div>
+        <div class="comp-block">
+          <h4>Sample Location Pages</h4>
+          <ul class="metric-list">
+            <li><span class="label">Littleton, CO traffic</span><span class="value">38,900</span></li>
+            <li><span class="label">Littleton growth</span><span class="value growth-down">−75%</span></li>
+            <li><span class="label">Aurora, CO traffic</span><span class="value">109,200</span></li>
+            <li><span class="label">Aurora growth</span><span class="value growth-up">+972%</span></li>
+          </ul>
+        </div>
+        <div class="insight"><strong>Takeaway:</strong> Massive authority site, but local pages swing wildly — one location can crash 75% while another rockets 972%. Local content quality matters even at giant scale.</div>
+      </article>
+
+      <!-- PEP BOYS -->
+      <article class="comp-card">
+        <div style="grid-column: 1 / -1;">
+          <div class="comp-header">
+            <div class="comp-name">Pep Boys</div>
+            <span class="badge badge-strong">Large Chain</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h4>Main Site</h4>
+          <ul class="metric-list">
+            <li><span class="label">Monthly Traffic</span><span class="value">1,300,000</span></li>
+            <li><span class="label">Keywords</span><span class="value">511,500</span></li>
+            <li><span class="label">Backlinks</span><span class="value">203,300</span></li>
+            <li><span class="label">Growth</span><span class="value growth-down">−3.1%</span></li>
+          </ul>
+        </div>
+        <div class="comp-block">
+          <h4>Sample Location Pages</h4>
+          <ul class="metric-list">
+            <li><span class="label">Brooklyn, NY traffic</span><span class="value">1,200</span></li>
+            <li><span class="label">Brooklyn growth</span><span class="value growth-down">−3.7%</span></li>
+            <li><span class="label">Franklin Square traffic</span><span class="value">927</span></li>
+            <li><span class="label">Franklin Sq. growth</span><span class="value growth-up">+624%</span></li>
+          </ul>
+        </div>
+        <div class="insight"><strong>Takeaway:</strong> High keyword count but underperforming location pages. Their store-level SEO is surprisingly weak — an opening for any competitor targeting the same neighborhoods.</div>
+      </article>
+
+      <!-- MAVIS -->
+      <article class="comp-card">
+        <div style="grid-column: 1 / -1;">
+          <div class="comp-header">
+            <div class="comp-name">Mavis Tires &amp; Brakes</div>
+            <span class="badge badge-strong">Fast Growing</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h4>Main Site</h4>
+          <ul class="metric-list">
+            <li><span class="label">Monthly Traffic</span><span class="value">1,200,000</span></li>
+            <li><span class="label">Keywords</span><span class="value">434,900</span></li>
+            <li><span class="label">Backlinks</span><span class="value">265,400</span></li>
+            <li><span class="label">Referring Domains</span><span class="value">5,300</span></li>
+          </ul>
+        </div>
+        <div class="comp-block">
+          <h4>Sample Location Pages</h4>
+          <ul class="metric-list">
+            <li><span class="label">Mechanicsburg, PA</span><span class="value">125,600</span></li>
+            <li><span class="label">West Palm Beach, FL</span><span class="value">87,000</span></li>
+            <li><span class="label">W. Palm Beach growth</span><span class="value growth-up">+589%</span></li>
+            <li><span class="label">Backlinks per page</span><span class="value">74–90</span></li>
+          </ul>
+        </div>
+        <div class="insight"><strong>Takeaway:</strong> The local-SEO benchmark to beat. A single Mavis location page pulls 125K visits/month — more traffic than most small companies' entire websites.</div>
+      </article>
+
+      <!-- MIDAS -->
+      <article class="comp-card">
+        <div style="grid-column: 1 / -1;">
+          <div class="comp-header">
+            <div class="comp-name">Midas</div>
+            <span class="badge badge-mid">Trusted Brand</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h4>Main Site</h4>
+          <ul class="metric-list">
+            <li><span class="label">Domain Authority</span><span class="value">63</span></li>
+            <li><span class="label">Monthly Traffic</span><span class="value">969,700</span></li>
+            <li><span class="label">Keywords</span><span class="value">305,000</span></li>
+            <li><span class="label">Backlinks</span><span class="value">356,500</span></li>
+          </ul>
+        </div>
+        <div class="comp-block">
+          <h4>Sample Location Pages</h4>
+          <ul class="metric-list">
+            <li><span class="label">Adrian, MI traffic</span><span class="value">605</span></li>
+            <li><span class="label">Warwick, RI traffic</span><span class="value">634</span></li>
+            <li><span class="label">Keywords per page</span><span class="value">111–155</span></li>
+            <li><span class="label">Backlinks per page</span><span class="value">175–374</span></li>
+          </ul>
+        </div>
+        <div class="insight"><strong>Takeaway:</strong> Strong main site, weak local pages. Proves a key point — the main domain's 356K backlinks <em>don't automatically</em> help individual store pages rank locally.</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- KEY TAKEAWAYS -->
+  <section>
+    <div class="takeaways">
+      <h2>Four lessons from the data</h2>
+      <p class="section-intro">The patterns hidden inside these numbers — turned into actionable insights.</p>
+      <ol class="takeaway-list">
+        <li>
+          <div class="takeaway-num">01</div>
+          <div class="takeaway-text"><strong>Domain authority alone won't win local searches.</strong> Midas has 356K backlinks site-wide but its store pages only pull ~600 visits/month. Each location needs its <em>own</em> local links — chamber of commerce, community sponsorships, local news.</div>
+        </li>
+        <li>
+          <div class="takeaway-num">02</div>
+          <div class="takeaway-text"><strong>Mavis is the model for location-page SEO.</strong> Their Mechanicsburg page alone gets 125K visits/month with only ~90 backlinks. Study their on-page structure — title tags, schema, service lists — and replicate it.</div>
+        </li>
+        <li>
+          <div class="takeaway-num">03</div>
+          <div class="takeaway-text"><strong>Big competitors have weak spots.</strong> Pep Boys has 511K keywords but a Brooklyn store page that only gets 1,200 visits and is shrinking. There's room to outrank giants city by city.</div>
+        </li>
+        <li>
+          <div class="takeaway-num">04</div>
+          <div class="takeaway-text"><strong>Growth is volatile — track it.</strong> The same brand can have one page up 972% and another down 75% in the same period. Monitor location pages monthly, not yearly.</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    Data source: Competitor_Analysis.xlsx
+  </footer>
+
+</div>
+</body>
+</html>
